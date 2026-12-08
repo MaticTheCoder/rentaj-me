@@ -58,7 +58,7 @@ flowchart LR
 | `POST /api/kategorije`, `PATCH /api/kategorije/:id` | Nova kategorija, urejanje kategorije | admin |
 | `POST /api/rezervacije` | Oddaja rezervacije `{ kosi, od, do, namen, dolgorocna }` s preverjanjem razpoložljivosti, prekrivanja in pravil | študent, asistent, profesor |
 | `GET /api/rezervacije/moje` | Lastne rezervacije | študent, asistent, profesor |
-| `PATCH /api/rezervacije/:id/preklic` | Preklic oddane rezervacije (P-13, še ni izvedeno) | lastnik rezervacije |
+| `PATCH /api/rezervacije/:id/preklic` | Preklic lastne oddane rezervacije (`ODDANA → PREKLICANA`); tuja rezervacija `403`, drug status `409` ([specifikacija 001](specs/001-preklic-rezervacije/spec.md)) | študent, asistent, profesor (lastnik) |
 | `GET /api/rezervacije?status=&zamujene=` | Vse rezervacije s filtri (npr. `status=ODDANA`, `zamujene=true`); vsaka vsebuje `zamujena`, `dniZamude` in opozorili `steviloZamud`, `steviloNeporavnanihPoskodb` za svojega uporabnika | tehnik, admin |
 | `GET /api/rezervacije/stevci` | Števci za nadzorno ploščo `{ oddane, izdane, zamujene }` | tehnik, admin |
 | `GET /api/rezervacije/:id` | Ena rezervacija z uporabnikom, kosi (s trenutnim stanjem in stanji ob izdaji in vračilu) in zamudo | tehnik, admin |
