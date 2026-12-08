@@ -85,7 +85,7 @@ Par (`rezervacijaId`, `kosOpremeId`) je unikaten – isti kos se v eni rezervaci
 
 Evidenca poškodbe, ki jo tehnik ugotovi ob vračilu. Vezana je na postavko rezervacije, zato je vedno znano, kateri kos je bil poškodovan in pri katerem uporabniku.
 
-Zapis nastane samodejno ob vračilu za vsak kos, pri katerem tehnik izbere stanje `POSKODOVANO`; opis poškodbe je takrat obvezen. Nov zapis ima `razresen = false` in se prikazuje v opozorilih tehniku (US-11), dokler ga tehnik ne označi kot razrešenega (US-15, P-15).
+Zapis nastane samodejno ob vračilu za vsak kos, pri katerem tehnik izbere stanje `POSKODOVANO`; opis poškodbe je takrat obvezen. Nov zapis ima `razresen = false` in se prikazuje v opozorilih tehniku (US-11), dokler ga tehnik na strani *Poškodbe* ne označi kot razrešenega (US-15, [specifikacija 002](specs/002-razresitev-poskodbe/spec.md)). Takrat se nastavita `razresen = true` in `razresenoOb`; zapis ostane v bazi.
 
 | Polje | Tip | Opis |
 |---|---|---|

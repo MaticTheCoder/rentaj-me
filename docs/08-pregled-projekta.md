@@ -19,8 +19,9 @@ Dokument [02](02-funkcionalnosti-in-obseg.md) kot MVP opredeli funkcionalnosti F
 | Upravljanje uporabnikov (administrator) | US-18 | Implementirano |
 | Upravljanje opreme in kategorij (tehnik, administrator) | US-19 | Implementirano |
 | F9 – Preklic rezervacije s strani uporabnika | US-13 | Implementirano po pregledu (agentno, [specifikacija 001](specs/001-preklic-rezervacije/spec.md)) |
+| F11 – Razreševanje poškodb | US-15 | Implementirano po pregledu (agentno, [specifikacija 002](specs/002-razresitev-poskodbe/spec.md)) |
 
-Funkcionalnosti zunaj MVP (F8–F13, zgodbe US-12–US-17) ob pregledu niso bile implementirane, kar je v skladu z obsegom in je v kodi tudi označeno: v obrazcu ni stikala za dolgoročno izposojo, gumba *Prekliči* ni (US-13 je bila dodana pozneje, glej tabelo), iskanje in filtri v katalogu, razreševanje poškodb, zgodovina kosa in urejanje pravil pa manjkajo. Backend sicer že pozna polje `dolgorocna` in pravilo `maxDniDolgorocno`, zato je US-12 delno pripravljena.
+Funkcionalnosti zunaj MVP (F8–F13, zgodbe US-12–US-17) ob pregledu niso bile implementirane, kar je v skladu z obsegom in je v kodi tudi označeno: v obrazcu ni stikala za dolgoročno izposojo, gumba *Prekliči* ni (US-13 je bila dodana pozneje, glej tabelo), iskanje in filtri v katalogu, razreševanje poškodb (US-15 je bila dodana pozneje, glej tabelo), zgodovina kosa in urejanje pravil pa manjkajo. Backend sicer že pozna polje `dolgorocna` in pravilo `maxDniDolgorocno`, zato je US-12 delno pripravljena.
 
 Javne registracije ni namenoma ([ADR-0009](adr/0009-brez-javne-registracije.md)), račune ustvarja administrator.
 
