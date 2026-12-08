@@ -212,6 +212,23 @@ export async function stevciRezervacij(zdaj = new Date()) {
 
 // Odobritev oddane rezervacije (US-05). Termin je zaseden že od oddaje, zato prekrivanja
 // tu ni treba ponovno preverjati (dokument 03).
+// Preklic lastne oddane rezervacije (US-13). Lastništvo se preveri pred prehodom stanja, zato
+// tuja rezervacija vrne 403 ne glede na status in odgovor ne razkrije njenega stanja.
+// uporabnikId se nikoli ne spremeni, zato je branje zunaj transakcije varno; hkratno odobritev
+// razreši zaklep v spremeniStatus (drugi prehod dobi 409).
+export async function prekliciRezervacijo(id, uporabnik) {
+  const lastnik = await prisma.rezervacija.findUnique({
+    where: { id },
+    select: { uporabnikId: true },
+  });
+  if (!lastnik) throw new ApiError(404, 'Rezervacija ne obstaja.');
+  if (lastnik.uporabnikId !== uporabnik.id) {
+    throw new ApiError(403, 'Preklicati je mogoče le lastno rezervacijo.');
+  }
+  const rezervacija = await spremeniStatus(id, 'PREKLICANA', {}, { include: vkljuciKose });
+  return predstaviRezervacijo(rezervacija);
+}
+
 export async function odobriRezervacijo(id, tehnik) {
   const rezervacija = await spremeniStatus(
     id,

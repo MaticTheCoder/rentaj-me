@@ -7,6 +7,10 @@ export const oddajRezervacijo = (podatki) =>
 
 export const mojeRezervacije = ({ signal } = {}) => klic('/api/rezervacije/moje', { signal });
 
+// Preklic lastne oddane rezervacije (US-13). Vrne rezervacijo s statusom PREKLICANA.
+export const prekliciRezervacijo = (id) =>
+  klic(`/api/rezervacije/${id}/preklic`, { metoda: 'PATCH' });
+
 // --- Tehnik (US-05 … US-11) ---
 
 // Seznam: { status: 'ODDANA' } ali { zamujene: true }. Vsaka rezervacija ima uporabnika,
