@@ -11,6 +11,7 @@ import {
   odobriRezervacijo,
   opozorilaZaRezervacijo,
   podrobnostiRezervacije,
+  prekliciRezervacijo,
   seznamRezervacij,
   stevciRezervacij,
   vrniRezervacijo,
@@ -142,6 +143,17 @@ rezervacijeRouter.get(
   validiraj(idShema, 'params'),
   async (req, res) => {
     res.json(await opozorilaZaRezervacijo(req.params.id));
+  },
+);
+
+// PATCH /api/rezervacije/:id/preklic – lastnik prekliče svojo oddano rezervacijo (US-13).
+// Tuja rezervacija vrne 403, status, ki ni ODDANA, pa 409.
+rezervacijeRouter.patch(
+  '/:id/preklic',
+  zahtevajVlogo(...IZPOSOJEVALCI),
+  validiraj(idShema, 'params'),
+  async (req, res) => {
+    res.json(await prekliciRezervacijo(req.params.id, req.uporabnik));
   },
 );
 

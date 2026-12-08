@@ -148,6 +148,38 @@ Namestitev uporablja te nastavitve okolja `production` (Settings → Environment
 
 Na Render so nastavljene spremenljivke `DATABASE_URL` (Neon), `JWT_SECRET`, `NODE_ENV=production` in `SEED_OB_ZAGONU=true`, ki ob zagonu naloži testne račune. Brezplačna storitev na Render po neaktivnosti zaspi, zato prva zahteva traja do minute.
 
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **[Claude Code](https://docs.claude.com/en/docs/claude-code/overview)**. Agent v repozitoriju najde navodila, kontekst, ponovljive postopke (skille), povratne informacije (lint, testi, hook) in dostop do GitHuba prek MCP.
+
+### Zagon
+
+```bash
+npm install -g @anthropic-ai/claude-code      # enkrat (ali namestitveni program s strani Anthropic)
+docker compose up -d                          # baza za backend teste, frontend container
+export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)   # za GitHub MCP; token ni v repozitoriju
+cd rentaj-me && claude                        # VEDNO v korenu repozitorija
+```
+
+Ob prvem zagonu Claude Code vpraša za potrditev MCP strežnika `github` iz `.mcp.json`. Stanje preveriš z `claude mcp list` (pričakovano `github … ✔ Connected`) ali v seji z `/mcp`. Agent na začetku seje sam prebere `CLAUDE.md` → `AGENTS.md`.
+
+Nova funkcionalnost se razvija po specifikacijskem toku: `docs/specs/NNN-ime/spec.md` (zahteve in sprejemni kriteriji) → `plan.md` (tehnični načrt, ki ga pregleda človek) → `tasks.md` (naloge) → implementacija s testi → pull request. Primer: [001 – Preklic oddane rezervacije](docs/specs/001-preklic-rezervacije/).
+
+### Datoteke za agenta
+
+| Datoteka | Namen |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Glavna navodila: ukazi (namestitev, zagon, lint, testi), struktura, kdaj brati katero dokumentacijo, konvencije, pravilo »lint + testi pred oddajo«, datoteke, ki jih agent ne sme spreminjati brez potrditve, varnostne omejitve |
+| [`CLAUDE.md`](CLAUDE.md) | Samo `@AGENTS.md` – Claude Code tako naloži skupna navodila |
+| [`.claude/settings.json`](.claude/settings.json) | Dovoljenja: prepovedano branje `.env` in ključev, prepovedani nevarni ukazi (`rm -rf`, `git push --force`, `git reset --hard`, `prisma migrate reset` …), potrditev pred `git commit`/`push`, `gh pr create`, `npm install` in urejanjem migracij ter CI; hook po urejanju |
+| [`.claude/hooks/oblikuj.sh`](.claude/hooks/oblikuj.sh) | Hook PostToolUse: po vsakem urejanju `.js`/`.jsx` požene Prettier in ESLint `--fix` na tej datoteki; preostale napake vrne agentu |
+| [`.claude/skills/nova-api-tocka/`](.claude/skills/nova-api-tocka/SKILL.md) | Skill: nov REST endpoint (servis, ruta, Zod, vloge, testi, dokument 04) |
+| [`.claude/skills/testi-po-konvencijah/`](.claude/skills/testi-po-konvencijah/SKILL.md) | Skill: backend in frontend testi po konvencijah projekta |
+| [`.claude/skills/nov-adr/`](.claude/skills/nov-adr/SKILL.md) | Skill: nova arhitekturna odločitev v `docs/adr/` |
+| [`.mcp.json`](.mcp.json) | MCP strežnik GitHub (issues, PR-ji, stanje CI); token iz okoljske spremenljivke `GITHUB_PERSONAL_ACCESS_TOKEN` |
+| [`docs/specs/`](docs/specs/) | Specifikacije funkcionalnosti (`spec.md`, `plan.md`, `tasks.md`) |
+| [`docs/`](docs/), [`docs/adr/`](docs/adr/) | Obstoječa dokumentacija in arhitekturne odločitve, na katere se sklicuje `AGENTS.md` |
+
 ## Dokumentacija
 
 1. [Zasnova rešitve](docs/01-zasnova-resitve.md)
@@ -157,5 +189,8 @@ Na Render so nastavljene spremenljivke `DATABASE_URL` (Neon), `JWT_SECRET`, `NOD
 5. [Uporabniške zgodbe](docs/05-uporabniske-zgodbe.md)
 6. [Wireframes](docs/06-wireframes.md)
 7. [Oblikovanje](docs/07-oblikovanje.md) in [odločitve o oblikovanju](docs/oblikovanje.md) (tokeni, komponente, dostopnost)
+8. [Pregled prevzetega projekta](docs/08-pregled-projekta.md)
+
+Specifikacije funkcionalnosti, razvitih z agentom, so v [docs/specs/](docs/specs/).
 
 Arhitekturne odločitve so zapisane v [docs/adr/](docs/adr/).
