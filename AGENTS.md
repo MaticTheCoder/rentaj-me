@@ -68,6 +68,7 @@ frontend/
   tests/             Vitest + Testing Library; pomocniki.jsx (izrisi, lazniBackend)
 docs/                dokumentacija (glej spodaj), docs/specs/ specifikacije funkcionalnosti
 .claude/             nastavitve agenta (dovoljenja, hooki) in skilli
+mcp-server/          MCP strežnik za uporabo aplikacije (src/streznik.js orodja in viri, tests/)
 ```
 
 ## Dokumentacija – kdaj jo prebrati
@@ -136,7 +137,13 @@ Pred spremembo teh datotek se ustavi, pojasni, kaj bi spremenil in zakaj, ter po
   napake ESLint hook vrne agentu, ki jih mora popraviti.
 - Agent nikoli ne združi (merge) pull requesta – to naredi človek po pregledu.
 
-## MCP
+## MCP (`.mcp.json`)
 
-`.mcp.json` vsebuje GitHub MCP strežnik (issues, pull requesti, stanje CI). Token se ne zapiše
-v repozitorij: `export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)` pred zagonom `claude`.
+- `github` – issues, pull requesti, stanje CI. Token iz `GITHUB_PERSONAL_ACCESS_TOKEN` (`gh auth token`).
+- `rentaj` – lasten strežnik v `mcp-server/`: agent **uporablja** aplikacijo kot tehnik (rezervacije,
+  oprema, odobritev, zavrnitev). Poverilnice `RENTAJ_AGENT_EMAIL`, `RENTAJ_AGENT_GESLO` (in
+  `RENTAJ_API_URL`) iz okolja; navodila v `mcp-server/README.md`. Za vprašanja o podatkih v aplikaciji
+  (»katere rezervacije čakajo«, »je kos prost«) uporabi orodja `rentaj`, ne SQL in ne curl.
+  Odobritev in zavrnitev spreminjata pravo stanje – izvedi ju le, ko uporabnik to izrecno zahteva.
+- Spremembe `mcp-server/`: `cd mcp-server && npm run lint && npm run format:check && npm test`;
+  nova orodja kličejo obstoječi API (`backend.klic`), nikoli baze neposredno.

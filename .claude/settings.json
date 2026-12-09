@@ -15,7 +15,12 @@
       "Bash(git branch:*)",
       "Bash(docker compose ps:*)",
       "Bash(docker compose up -d:*)",
-      "Bash(docker compose logs:*)"
+      "Bash(docker compose logs:*)",
+      "mcp__rentaj__seznam_rezervacij",
+      "mcp__rentaj__podrobnosti_rezervacije",
+      "mcp__rentaj__poisci_opremo",
+      "mcp__rentaj__zasedenost_kosa",
+      "Bash(npm run preizkus:*)"
     ],
     "ask": [
       "Bash(git commit:*)",
@@ -34,7 +39,9 @@
       "Edit(./**/Dockerfile*)",
       "Edit(./**/package.json)",
       "Edit(./.mcp.json)",
-      "Edit(./.claude/settings.json)"
+      "Edit(./.claude/settings.json)",
+      "mcp__rentaj__odobri_rezervacijo",
+      "mcp__rentaj__zavrni_rezervacijo"
     ],
     "deny": [
       "Read(./.env)",
@@ -88,5 +95,8 @@
     ]
   },
   "enableAllProjectMcpServers": false,
-  "enabledMcpjsonServers": ["github"]
+  "enabledMcpjsonServers": [
+    "github",
+    "rentaj"
+  ]
 }
