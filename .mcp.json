@@ -6,6 +6,18 @@
       "headers": {
         "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
+    },
+    "rentaj": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "mcp-server/src/index.js"
+      ],
+      "env": {
+        "RENTAJ_API_URL": "${RENTAJ_API_URL:-http://localhost:3000}",
+        "RENTAJ_AGENT_EMAIL": "${RENTAJ_AGENT_EMAIL}",
+        "RENTAJ_AGENT_GESLO": "${RENTAJ_AGENT_GESLO}"
+      }
     }
   }
 }

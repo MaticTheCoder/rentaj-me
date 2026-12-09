@@ -35,11 +35,13 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
+            mcp-server/package-lock.json
 
       - name: Namesti odvisnosti
         run: |
           npm ci --prefix backend
           npm ci --prefix frontend
+          npm ci --prefix mcp-server
 
       - name: ESLint – backend
         run: npm run lint --prefix backend
@@ -50,6 +52,11 @@ jobs:
         run: npm run format:check --prefix backend
       - name: Prettier – frontend
         run: npm run format:check --prefix frontend
+
+      - name: ESLint – MCP strežnik
+        run: npm run lint --prefix mcp-server
+      - name: Prettier – MCP strežnik
+        run: npm run format:check --prefix mcp-server
 
   build:
     runs-on: ubuntu-latest
@@ -133,11 +140,13 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
+            mcp-server/package-lock.json
 
       - name: Namesti odvisnosti
         run: |
           npm ci --prefix backend
           npm ci --prefix frontend
+          npm ci --prefix mcp-server
 
       - name: Backend – Prisma odjemalec
         run: npx prisma generate
@@ -147,6 +156,9 @@ jobs:
         run: npm run test:coverage --prefix backend
       - name: Frontend – testi s pokritostjo
         run: npm run test:coverage --prefix frontend
+      # MCP strežnik se testira z lažnim backendom (InMemoryTransport), baze ne potrebuje.
+      - name: MCP strežnik – testi
+        run: npm test --prefix mcp-server
 
       - name: Shrani poročilo o pokritosti
         if: ${{ !cancelled() }}

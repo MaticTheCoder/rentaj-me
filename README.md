@@ -161,7 +161,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)   # za GitHub MCP; token ni
 cd rentaj-me && claude                        # VEDNO v korenu repozitorija
 ```
 
-Ob prvem zagonu Claude Code vpraša za potrditev MCP strežnika `github` iz `.mcp.json`. Stanje preveriš z `claude mcp list` (pričakovano `github … ✔ Connected`) ali v seji z `/mcp`. Agent na začetku seje sam prebere `CLAUDE.md` → `AGENTS.md`.
+Za strežnik `rentaj` nastavi še `RENTAJ_AGENT_EMAIL` in `RENTAJ_AGENT_GESLO` ter ustvari račun agenta (glej [mcp-server/README.md](mcp-server/README.md)). Ob prvem zagonu Claude Code vpraša za potrditev MCP strežnikov iz `.mcp.json`. Stanje preveriš z `claude mcp list` (pričakovano `github … ✔ Connected` in `rentaj … ✔ Connected`) ali v seji z `/mcp`. Agent na začetku seje sam prebere `CLAUDE.md` → `AGENTS.md`.
 
 Nova funkcionalnost se razvija po specifikacijskem toku: `docs/specs/NNN-ime/spec.md` (zahteve in sprejemni kriteriji) → `plan.md` (tehnični načrt, ki ga pregleda človek) → `tasks.md` (naloge) → implementacija s testi → pull request. Primer: [001 – Preklic oddane rezervacije](docs/specs/001-preklic-rezervacije/).
 
@@ -176,7 +176,8 @@ Nova funkcionalnost se razvija po specifikacijskem toku: `docs/specs/NNN-ime/spe
 | [`.claude/skills/nova-api-tocka/`](.claude/skills/nova-api-tocka/SKILL.md) | Skill: nov REST endpoint (servis, ruta, Zod, vloge, testi, dokument 04) |
 | [`.claude/skills/testi-po-konvencijah/`](.claude/skills/testi-po-konvencijah/SKILL.md) | Skill: backend in frontend testi po konvencijah projekta |
 | [`.claude/skills/nov-adr/`](.claude/skills/nov-adr/SKILL.md) | Skill: nova arhitekturna odločitev v `docs/adr/` |
-| [`.mcp.json`](.mcp.json) | MCP strežnik GitHub (issues, PR-ji, stanje CI); token iz okoljske spremenljivke `GITHUB_PERSONAL_ACCESS_TOKEN` |
+| [`.mcp.json`](.mcp.json) | MCP strežnika: `github` (issues, PR-ji, stanje CI; token iz `GITHUB_PERSONAL_ACCESS_TOKEN`) in `rentaj` (lasten strežnik za uporabo aplikacije; poverilnice agenta iz `RENTAJ_AGENT_EMAIL`, `RENTAJ_AGENT_GESLO`) |
+| [`mcp-server/`](mcp-server/README.md) | Lasten MCP strežnik: agent kot tehnik pregleduje, odobri in zavrne rezervacije ter preverja opremo prek obstoječega API-ja |
 | [`docs/specs/`](docs/specs/) | Specifikacije funkcionalnosti (`spec.md`, `plan.md`, `tasks.md`) |
 | [`docs/`](docs/), [`docs/adr/`](docs/adr/) | Obstoječa dokumentacija in arhitekturne odločitve, na katere se sklicuje `AGENTS.md` |
 
