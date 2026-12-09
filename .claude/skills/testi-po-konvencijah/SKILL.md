@@ -84,6 +84,9 @@ await uporabnik.click(await screen.findByRole('button', { name: 'Prekliči' }));
 - Asinhrono: `findBy…` za čakanje na element, `waitFor` le, kadar ni elementa za čakanje.
 - Napako API-ja simuliraj z `[409, { sporocilo: '…' }]` in preveri, da se sporočilo prikaže.
 - Dostopnost: pogovorno okno iskati z `getByRole('dialog')`, obvestila z `role="alert"`/`status`.
+- `Tabela` izriše tabelo in kartice za ozke zaslone hkrati (skrite le s CSS, ki ga jsdom ne
+  uporabi), zato je vsak gumb ali povezava v vrstici v DOM-u dvakrat (»Found multiple elements«).
+  Iskanje omeji na tabelo: `within(screen.getByRole('table', { name: '…' })).getByRole('button', …)`.
 
 Zagon: `cd frontend && npm test`. Ena datoteka: `npx vitest run tests/mojeIzposoje.test.jsx`.
 Če se na gostitelju worker ne zažene ali testi padajo na časovni omejitvi:
