@@ -1,7 +1,7 @@
 // Opozorila tehniku o zamudah in neporavnanih poškodbah uporabnika (US-11).
 // Zamuda se izračuna (ADR-0007, zamude.js). Poškodba je ZapisPoskodbe z razresen = false na
-// postavki katere koli uporabnikove rezervacije. Razreševanje poškodb je v P-15, zato v MVP
-// opozorilo o poškodbi ostane, dokler ga P-15 ne omogoči.
+// postavki katere koli uporabnikove rezervacije. Ko tehnik poškodbo razreši (US-15,
+// services/poskodbe.js), se ne šteje več.
 import { prisma } from '../db.js';
 import { datumiIzTermina } from '../utils/datumi.js';
 import { dniZamude, pogojZamujena } from './zamude.js';

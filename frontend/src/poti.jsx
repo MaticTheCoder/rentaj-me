@@ -16,6 +16,7 @@ import Rezervacija from './pages/Rezervacija.jsx';
 import TehnikIzdane from './pages/TehnikIzdane.jsx';
 import TehnikOddane from './pages/TehnikOddane.jsx';
 import TehnikOdobrene from './pages/TehnikOdobrene.jsx';
+import TehnikPoskodbe from './pages/TehnikPoskodbe.jsx';
 import TehnikVracilo from './pages/TehnikVracilo.jsx';
 import TehnikZamujene from './pages/TehnikZamujene.jsx';
 
@@ -43,6 +44,7 @@ export const poti = [
           { path: '/tehnik/odobrene', element: <TehnikOdobrene /> },
           { path: '/tehnik/izdane', element: <TehnikIzdane /> },
           { path: '/tehnik/zamujene', element: <TehnikZamujene /> },
+          { path: '/tehnik/poskodbe', element: <TehnikPoskodbe /> },
           { path: '/tehnik/vracilo/:id', element: <TehnikVracilo /> },
         ],
       },

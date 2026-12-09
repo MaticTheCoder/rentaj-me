@@ -34,6 +34,7 @@ const MENI = {
     { pot: '/tehnik/odobrene', oznaka: 'Odobrene' },
     { pot: '/tehnik/izdane', oznaka: 'Izdane' },
     { pot: '/tehnik/zamujene', oznaka: 'Zamujene' },
+    { pot: '/tehnik/poskodbe', oznaka: 'Poškodbe' }, // US-15
     { pot: '/inventar', oznaka: 'Inventar' },
   ],
   ADMIN: [

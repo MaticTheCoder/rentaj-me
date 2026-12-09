@@ -32,8 +32,9 @@ Znane pasti lokalnega okolja:
   »Test timed out in 5000ms« pod obremenitvijo, poženi teste v containerju, kjer koda že teče:
   `docker compose exec frontend npx vitest run --maxWorkers=2 --testTimeout=30000`.
   Konfiguracije testov zaradi tega ne spreminjaj – CI teče z privzetimi nastavitvami.
-- Lokalna mapa `coverage/` (iz `test:coverage`, ni v gitu) povzroči opozorila ESLint in Prettier.
-  Ta opozorila ignoriraj ali mapo pobriši; CI je nima.
+- Lokalni mapi `coverage/` (iz `test:coverage`) in `frontend/dist/` (iz `npm run build`) nista v
+  gitu, a povzročita opozorila ESLint in Prettier. Ta opozorila ignoriraj ali mapi pobriši; CI ju
+  nima.
 - Claude Code zaženi v korenu repozitorija (`rentaj-me/`), sicer se `.claude/settings.json`
   (dovoljenja, hook) in `.mcp.json` ne naložita.
 

@@ -108,6 +108,7 @@ describe('glava', () => {
       'Odobrene',
       'Izdane',
       'Zamujene',
+      'Poškodbe',
       'Inventar',
     ]);
     expect(screen.getAllByText('Ana Novak').length).toBeGreaterThan(0);

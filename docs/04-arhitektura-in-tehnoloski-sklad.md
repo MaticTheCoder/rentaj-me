@@ -72,7 +72,9 @@ flowchart LR
 | `PATCH /api/uporabniki/:id` | Urejanje, ponastavitev gesla in (de)aktivacija (brez brisanja) | admin |
 | `GET /api/pravila/moje` | Omejitve prijavljenega uporabnika `{ vloga, maxKosov, maxDni, dolgorocna, maxDniDolgorocno, aktivnihKosov }` za namig v obrazcu | študent, asistent, profesor |
 | `/api/pravila` | Upravljanje pravil izposoje (P-17, še ni izvedeno) | admin |
-| razreševanje poškodb, zgodovina kosa | Endpointa za US-15 in US-16 se določita v P-15 in P-16 | tehnik |
+| `GET /api/poskodbe?razresen=` | Zapisi o poškodbah `{ id, opis, razresen, ustvarjeno, razresenoOb, rezervacijaId, kos, uporabnik }`, najnovejši najprej; filter `true`/`false`, brez filtra vsi ([specifikacija 002](specs/002-razresitev-poskodbe/spec.md)) | tehnik |
+| `PATCH /api/poskodbe/:id/razresitev` | Razrešitev poškodbe (`razresen = true`, `razresenoOb` = zdaj); že razrešen `409`, druge vloge (tudi admin) `403` | tehnik |
+| zgodovina kosa | Endpoint za US-16 se določi v P-16 | tehnik |
 
 Kosi v vseh odgovorih z rezervacijami imajo obliko `{ id, naziv, inventarnaStevilka, trenutnoStanje, stanjeObIzdaji, stanjeObVracilu }`. Napake imajo obliko `{ sporocilo }`, napake validacije (`400`) še `napake: [{ polje, sporocilo }]`, ki jih frontend prikaže pri poljih.
 
